@@ -85,11 +85,34 @@
         color: #5d3a1a;
       }
 
-      /* Make the main title big and centered. */
+      /* Make the tagline big and centered. "line-height" keeps its lines
+         close together, and "text-wrap: balance" makes them a similar
+         length if the tagline needs more than one line. */
       h1 {
-        font-size: 3rem;
+        font-size: 2.6rem;
+        line-height: 1.2;
         text-align: center;
-        margin-bottom: 0;
+        text-wrap: balance;
+        margin: 24px 0 0;
+      }
+
+      /* The Arabic tagline: centered, and smaller than the English one. */
+      .tagline-ar {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.7rem;
+        color: #5d3a1a;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+
+      /* The short line about what we offer: small, centered, and in a
+         softer brown so it doesn't compete with the tagline. */
+      .highlights {
+        font-size: 0.95rem;
+        color: #7b5e50;
+        text-align: center;
+        text-wrap: balance;
+        margin: 12px 0 0;
       }
 
       /* Draw a thin brown line under each section heading. */
@@ -204,12 +227,21 @@
          "max-width: 600px" means "only when the screen is 600px wide
          or narrower", which is roughly phone size. On wider screens
          (tablets, laptops) the browser simply skips this whole block.
-         So phones get a smaller logo and the small round button, and
-         everyone else keeps the sizes from the rules above. */
+         So phones get a smaller logo, smaller taglines and the small
+         round button, and everyone else keeps the sizes from above. */
       @media (max-width: 600px) {
         /* Shrink the logo a little so it suits a small screen. */
         .logo {
           width: 220px;
+        }
+
+        /* Shrink both taglines so they fit neatly on a narrow screen. */
+        h1 {
+          font-size: 2rem;
+        }
+
+        .tagline-ar {
+          font-size: 1.4rem;
         }
 
         /* Make the button a perfect circle: equal width and height
@@ -254,8 +286,16 @@
       HEADING
       <h1> is the biggest, most important heading. Use only one per page,
       usually for the page's main title.
+      Why is it the tagline and not "Café Nour"? The logo right above
+      already shows the name (and its alt text says it too), so the big
+      heading is free to tell visitors what makes the café special.
+
+      lang="ar" tells browsers and screen readers this line is Arabic,
+      and dir="rtl" means it is read from right to left.
     -->
-    <h1>Café Nour</h1>
+    <h1>Every corner, a different story.</h1>
+    <p class="tagline-ar" lang="ar" dir="rtl">لكل ركن حكاية</p>
+    <p class="highlights">Specialty coffee · Books &amp; a quiet garden corner · Games: solo, together &amp; online · Classic &amp; new films with flavored popcorn · Shisha lounge · Study corners, tools ready</p>
 
     <!--
       WELCOME
