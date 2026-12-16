@@ -1,105 +1,366 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  The line above, <!DOCTYPE html>, tells the browser "this is a modern
+  HTML page." It always goes on the very first line.
+
+  This text is a comment. Anything between these "arrow" marks is a note
+  for humans. The browser hides it, so it never shows on the page.
+-->
+
+<!--
+  <html> wraps the whole page. lang="en" says the page is in English,
+  which helps screen readers and search engines.
+-->
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed Soliman</title>
-<style>
-  :root {
-    --bg: #fafaf7;
-    --text: #1d1d1b;
-    --muted: #5c5c57;
-    --line: #e3e2dc;
-    --accent: #2f5d50;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #161716;
-      --text: #ecece8;
-      --muted: #a7a7a0;
-      --line: #2e2f2d;
-      --accent: #8cc5b2;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-  }
-  main {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 56px 20px 64px;
-  }
-  h1 {
-    font-size: 2rem;
-    line-height: 1.2;
-    margin: 0 0 8px;
-    letter-spacing: -0.01em;
-  }
-  .tagline {
-    margin: 0;
-    color: var(--muted);
-    font-size: 1.05rem;
-  }
-  section {
-    border-top: 1px solid var(--line);
-    margin-top: 36px;
-    padding-top: 24px;
-  }
-  h2 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    margin: 0 0 12px;
-  }
-  p { margin: 0; }
-  ol { margin: 0; padding-left: 1.3em; }
-  li { margin: 0 0 12px; padding-left: 4px; }
-  li:last-child { margin-bottom: 0; }
-  a {
-    color: var(--accent);
-    text-underline-offset: 3px;
-    overflow-wrap: anywhere;
-  }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (max-width: 480px) {
-    main { padding: 40px 16px 48px; }
-    h1 { font-size: 1.7rem; }
-  }
-</style>
-</head>
-<body>
-<main>
-  <header>
-    <h1>Mohamed Soliman</h1>
-    <p class="tagline">Building AI customer-reply helpers for online shops | Cairo</p>
-  </header>
 
-  <section>
-    <h2>About</h2>
-    <p>I'm currently building webstores with AI customer-reply helpers for small online shops. I learn new skills by committing fully and asking people who are already good at them. I have customer service experience across several companies, and I've also worked in sales and taught English.</p>
-  </section>
+  <!--
+    <head> holds information ABOUT the page that visitors don't see directly.
+    <meta charset="UTF-8"> lets the page show any letter or symbol correctly.
+    <meta name="viewport" ...> makes the page fit nicely on phone screens.
+    <title> is the text shown on the browser tab.
+  -->
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Nour | Cairo</title>
 
-  <section>
-    <h2>Three things I've done or am learning</h2>
-    <ol>
-      <li>I learned Russian well enough for everyday conversation in 3 months in Ukraine, by asking the quickest learners how they did it.</li>
-      <li>I built my own AI-designed training cycle, and I have trained about 5 days a week for 2 years.</li>
-      <li>I'm learning to build AI customer-reply tools with Aurex Academy, and I'm building a small demo.</li>
-    </ol>
-  </section>
+    <!--
+      This <link> adds the FAVICON: the tiny picture on the browser tab,
+      next to the title. rel="icon" says what the file is for, href says
+      where it is, and type says what kind of file it is (an SVG picture).
+    -->
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-  <section>
-    <h2>Reach me</h2>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/mohamed-soliman-9b1002454" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/mohamed-soliman-9b1002454</a></p>
-  </section>
-</main>
-</body>
+    <!--
+      <link> loads a file from somewhere else. These lines fetch the
+      "Playfair Display" font from Google Fonts so we can use it below.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!--
+      <style> holds CSS: the rules that decide how the page LOOKS
+      (colors, fonts, spacing). Each rule picks some tags, then lists
+      "property: value;" pairs inside curly braces { }.
+      Inside <style>, comments are written like /* this */ instead.
+    -->
+    <style>
+      /* Style the whole page: cream background, dark brown text,
+         a simple readable font, and a little more space between lines. */
+      body {
+        background-color: #fbf5e9;
+        color: #3e2723;
+        font-family: Georgia, serif;
+        line-height: 1.6;
+
+        /* Keep the content no wider than 700px and center it.
+           "margin: 0 auto" means no space on top and bottom, and equal
+           automatic space on left and right, which centers it. */
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 24px;
+
+        /* Extra space at the very bottom, so the floating WhatsApp
+           button never covers the last part of the page. The button is
+           at most 56px tall and sits 20px above the bottom edge, so
+           100px leaves it room plus a little breathing space. */
+        padding-bottom: 100px;
+      }
+
+      /* The logo: 220px wide. "height: auto" keeps its shape, so it never
+         looks stretched. "display: block" puts it on its own line, and
+         "margin: 0 auto" centers it (equal space on left and right). */
+      .logo {
+        display: block;
+        width: 220px;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      /* Use the Google Font for both kinds of headings. */
+      h1,
+      h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        color: #5d3a1a;
+      }
+
+      /* Make the main title big and centered. */
+      h1 {
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 0;
+      }
+
+      /* Draw a thin brown line under each section heading. */
+      h2 {
+        border-bottom: 2px solid #d7b98e;
+        padding-bottom: 4px;
+      }
+
+      /* The menu list (class="menu"): remove the bullet points and lay
+         the items out in a grid. "auto-fit" fits as many 180px-wide
+         columns as the screen allows; "gap" is the space between cards. */
+      .menu {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+      }
+
+      /* Turn each menu item into a card: light background, a border,
+         rounded corners, space inside, and a soft shadow underneath. */
+      .menu li {
+        background-color: #f5e6d3;
+        border: 1px solid #e6d3b3;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 6px rgba(62, 39, 35, 0.1);
+      }
+
+      /* Put each price on its own line, in a warm coffee color. */
+      .menu strong {
+        display: block;
+        margin-top: 8px;
+        color: #a0522d;
+      }
+
+      /* The "Call us" link: shaped like a small rounded button with a
+         brown outline. "inline-block" lets a link have padding like a box.
+         "text-decoration: none" removes the default underline. */
+      .call-link {
+        display: inline-block;
+        padding: 8px 20px;
+        border: 2px solid #a0522d;
+        border-radius: 999px;
+        color: #a0522d;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      /* When the mouse moves over the "Call us" link (":hover"),
+         fill it in brown with cream text. */
+      .call-link:hover {
+        background-color: #a0522d;
+        color: #fbf5e9;
+      }
+
+      /* The map box: full width, rounded corners, and a thin tan border
+         (this replaces the plain grey frame browsers draw by default). */
+      .map {
+        width: 100%;
+        height: 320px;
+        border: 1px solid #e6d3b3;
+        border-radius: 12px;
+      }
+
+      /* The floating WhatsApp button. "position: fixed" pins it to the
+         screen itself, so it stays in the bottom-right corner even when
+         you scroll. "right" and "bottom" set how far from the edges. */
+      .whatsapp-button {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+
+        /* "display: flex" lines the icon and the text up side by side.
+           "align-items: center" centers them vertically, and
+           "gap" puts a little space between them. */
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        /* 56px tall, with space on the left and right of the contents. */
+        height: 56px;
+        padding: 0 22px;
+        box-sizing: border-box;
+
+        /* WhatsApp green with white icon and text. */
+        background-color: #25d366;
+        color: #ffffff;
+        border-radius: 999px;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(62, 39, 35, 0.3);
+      }
+
+      /* The WhatsApp icon inside the button: a fixed size, and it
+         won't shrink when space is tight. */
+      .whatsapp-button svg {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+
+      /* A slightly darker green when the mouse is over the button. */
+      .whatsapp-button:hover {
+        background-color: #1ebe5b;
+      }
+
+      /* MEDIA QUERY
+         A media query is a rule with a condition: the CSS inside its
+         curly braces only applies when the condition is true.
+         "max-width: 600px" means "only when the screen is 600px wide
+         or narrower", which is roughly phone size. On wider screens
+         (tablets, laptops) the browser simply skips this whole block.
+         So phones get a smaller logo and the small round button, and
+         everyone else keeps the sizes from the rules above. */
+      @media (max-width: 600px) {
+        /* Shrink the logo a little so it suits a small screen. */
+        .logo {
+          width: 160px;
+        }
+
+        /* Make the button a perfect circle: equal width and height
+           (56px), no side padding, and the icon centered inside. */
+        .whatsapp-button {
+          width: 56px;
+          padding: 0;
+          justify-content: center;
+          border-radius: 50%;
+        }
+
+        /* Hide the words "Order on WhatsApp" so only the icon shows. */
+        .whatsapp-text {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <!--
+    <body> holds everything visitors actually see on the page.
+  -->
+  <body>
+
+    <!--
+      LOGO
+      <img> shows a picture. It has no closing tag, because there is
+      nothing to put inside it.
+      src ("source") says where the picture file is: here, a file called
+      cafe-nour-logo-web.svg inside the "images" folder next to this page.
+      Capital letters matter on many web servers, so the folder name
+      must be typed exactly as it appears.
+      A picture can't use the fonts loaded by this page, so the "-web"
+      copy of the logo has its own fonts stored inside the file.
+      alt ("alternative text") describes the picture in words. Screen
+      readers read it aloud to people who can't see the picture, and the
+      browser shows it if the picture can't load.
+    -->
+    <img class="logo" src="images/cafe-nour-logo-web.svg" alt="Café Nour logo">
+
+    <!--
+      HEADING
+      <h1> is the biggest, most important heading. Use only one per page,
+      usually for the page's main title.
+    -->
+    <h1>Café Nour</h1>
+
+    <!--
+      WELCOME
+      <h2> is a smaller heading, used for a section inside the page.
+      <p> stands for "paragraph" and holds a block of normal text.
+    -->
+    <h2>Welcome</h2>
+    <p>
+      Welcome to Café Nour, a cozy corner in the heart of Cairo.
+      Come in for a fresh cup of coffee, a sweet treat, and a quiet
+      place to relax with friends or a good book.
+    </p>
+
+    <!--
+      MENU
+      <ul> stands for "unordered list": a list shown with bullet points.
+      Each <li> ("list item") is one bullet in that list.
+      <strong> makes text bold to show it is important (here, the price).
+      class="menu" gives this list a name, so the CSS above can style
+      it as cards without changing the opening-hours list too.
+    -->
+    <h2>Our Menu</h2>
+    <ul class="menu">
+      <li>Turkish Coffee <strong>45 EGP</strong></li>
+      <li>Iced Cappuccino <strong>75 EGP</strong></li>
+      <li>Fresh Mint Tea <strong>35 EGP</strong></li>
+      <li>Basbousa (semolina cake) <strong>55 EGP</strong></li>
+      <li>Cheese Feteer <strong>90 EGP</strong></li>
+    </ul>
+
+    <!--
+      OPENING HOURS
+      Another <h2> section heading, followed by a list.
+      This time it's a <ul> again, one <li> for each group of days.
+    -->
+    <h2>Opening Hours</h2>
+    <ul>
+      <li>Saturday to Thursday: 8:00 AM - 11:00 PM</li>
+      <li>Friday: 1:00 PM - 12:00 AM (midnight)</li>
+    </ul>
+
+    <!--
+      CALL US LINK
+      <a> stands for "anchor" and makes a LINK: something you can click.
+      href ("hypertext reference") says WHERE the link goes.
+      Usually href is a web address, but "tel:" is special: on a phone,
+      tapping it opens the dialer with this number ready to call.
+      The number is written in international form: +20 is Egypt's code.
+    -->
+    <p>
+      <a class="call-link" href="tel:+201001234567">Call us: +20 100 123 4567</a>
+    </p>
+
+    <!--
+      FIND US
+      <iframe> ("inline frame") shows another web page INSIDE this page,
+      like a window. Here, src points to a Google Maps page for Zamalek.
+      "output=embed" asks Google for the version made to sit inside a page.
+      title describes the map for people using screen readers.
+      loading="lazy" waits to load the map until you scroll near it,
+      which makes the rest of the page appear faster.
+    -->
+    <h2>Find Us</h2>
+    <p>We're in Zamalek, on Gezira Island in the middle of the Nile.</p>
+    <iframe
+      class="map"
+      src="https://www.google.com/maps?q=Zamalek,+Cairo,+Egypt&output=embed"
+      title="Map showing Café Nour in Zamalek, Cairo"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+    <!--
+      FLOATING WHATSAPP BUTTON
+      Another <a> link. Its href opens a WhatsApp chat with our number.
+      Everything after "?text=" is the message typed in for the visitor.
+      Web addresses can't contain spaces or some symbols, so they are
+      written as codes: %20 is a space, %2C a comma, %27 an apostrophe,
+      and %C3%A9 is the letter é.
+      target="_blank" opens the link in a new tab, and
+      rel="noopener" is a safety setting that goes with it.
+      The CSS class "whatsapp-button" pins it to the bottom-right corner.
+
+      aria-label gives the link a name that screen readers read out loud.
+      It matters on phones, where the visible words are hidden.
+
+      <svg> draws a picture using shapes written as code, so the icon
+      stays sharp at any size. fill="currentColor" paints it the same
+      color as the text (white). aria-hidden="true" tells screen readers
+      to skip the picture, since the aria-label already names the link.
+
+      <span> is a plain wrapper with no look of its own. It is here so the
+      CSS can find the words and hide them on small screens.
+    -->
+    <a
+      class="whatsapp-button"
+      href="https://wa.me/201104629599?text=Hello%20Caf%C3%A9%20Nour%2C%20I%20want%20to%20book%20a%20table"
+      target="_blank"
+      rel="noopener"
+      aria-label="Order on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+      <span class="whatsapp-text">Order on WhatsApp</span>
+    </a>
+
+  </body>
 </html>
