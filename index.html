@@ -121,6 +121,71 @@
         padding-bottom: 4px;
       }
 
+      /* The "Our Corners" cards (class="corners"). "display: grid" lines
+         the cards up in rows and columns. "repeat(3, 1fr)" means three
+         columns, each taking one equal share ("fr" = fraction) of the
+         space. "gap" is the space between cards.
+         The two media queries further down change the number of columns:
+         2 on tablets and 1 on phones, so cards never get too narrow. */
+      .corners {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      /* Each corner card: a thin amber border, rounded corners,
+         plenty of space inside, and everything centered. */
+      .corners li {
+        border: 1px solid #c8893b;
+        border-radius: 12px;
+        padding: 24px 20px;
+        text-align: center;
+      }
+
+      /* The icon at the top of each card. */
+      .corners img {
+        width: 72px;
+        height: 72px;
+      }
+
+      /* The card title, in the same font as the other headings. */
+      .corners h3 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.2rem;
+        color: #3e2723;
+        margin: 8px 0 4px;
+      }
+
+      /* The short line under the title: a little smaller than normal
+         text, with no extra space around it. */
+      .corners p {
+        font-size: 0.95rem;
+        margin: 0;
+      }
+
+      /* The "Reserve a room" link: a small, subtle amber button. The last
+         number in rgba(...) is how solid the color is, so 0.15 gives
+         just a light amber tint. The text stays dark so it's easy to read. */
+      .reserve-link {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 8px 16px;
+        background-color: rgba(200, 137, 59, 0.15);
+        border: 1px solid #c8893b;
+        border-radius: 999px;
+        color: #3e2723;
+        font-size: 0.9rem;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      /* Fill the button with solid amber when the mouse is over it. */
+      .reserve-link:hover {
+        background-color: #c8893b;
+      }
+
       /* The menu list (class="menu"): remove the bullet points and lay
          the items out in a grid. "auto-fit" fits as many 180px-wide
          columns as the screen allows; "gap" is the space between cards. */
@@ -227,9 +292,26 @@
          "max-width: 600px" means "only when the screen is 600px wide
          or narrower", which is roughly phone size. On wider screens
          (tablets, laptops) the browser simply skips this whole block.
-         So phones get a smaller logo, smaller taglines and the small
-         round button, and everyone else keeps the sizes from above. */
+         So phones get a smaller logo, smaller taglines, one column of
+         corner cards and the small round button.
+
+         There are two media queries here. The first is for tablets
+         (900px or narrower), the second for phones (600px or narrower).
+         A phone matches BOTH, and when two rules disagree the later one
+         wins, so the phone block must come last. */
+      @media (max-width: 900px) {
+        /* Tablets: show the corner cards in two columns. */
+        .corners {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
       @media (max-width: 600px) {
+        /* Phones: one column, so the cards stack on top of each other. */
+        .corners {
+          grid-template-columns: 1fr;
+        }
+
         /* Shrink the logo a little so it suits a small screen. */
         .logo {
           width: 220px;
@@ -304,10 +386,67 @@
     -->
     <h2>Welcome</h2>
     <p>
-      Welcome to Café Nour, a cozy corner in the heart of Cairo.
-      Come in for a fresh cup of coffee, a sweet treat, and a quiet
-      place to relax with friends or a good book.
+      Welcome to Café Nour, a cozy café in the heart of Cairo with a
+      corner for every mood. Read, study, play, or settle in for a movie
+      with friends. Pick your corner and stay a while.
     </p>
+
+    <!--
+      OUR CORNERS
+      A list of six cards. Each <li> is one card, holding an icon (<img>),
+      a title and one short line of text (<p>).
+      <h3> is a heading one step smaller than <h2>. We use it here because
+      each card is a smaller part of the "Our Corners" section.
+      class="corners" lets the CSS above arrange the cards in a grid.
+    -->
+    <h2>Our Corners</h2>
+    <ul class="corners">
+      <li>
+        <img src="images/icons/icon-library.svg" alt="Library icon">
+        <h3>The Library</h3>
+        <p>Arabic and English books for quiet mornings.</p>
+      </li>
+      <li>
+        <img src="images/icons/icon-garden.svg" alt="Garden icon">
+        <h3>The Garden</h3>
+        <p>Outdoor seating under the open sky.</p>
+      </li>
+      <li>
+        <img src="images/icons/icon-study.svg" alt="Study icon">
+        <h3>Study Corner</h3>
+        <p>Quiet tables, Wi-Fi, outlets and student tools, ready when you are.</p>
+      </li>
+      <li>
+        <img src="images/icons/icon-games.svg" alt="Games icon">
+        <h3>Game Corner</h3>
+        <p>Uno, Monopoly, cards and board games. Play solo, together or online.</p>
+      </li>
+      <li>
+        <img src="images/icons/icon-movies.svg" alt="Movies icon">
+        <h3>Movie Corner</h3>
+        <p>Private screening rooms for you and your friends, flavored popcorn included. By reservation.</p>
+        <!--
+          RESERVE LINK
+          This opens a WhatsApp chat with the café. The part after "?text="
+          is the pre-filled message: WhatsApp types it into the chat box,
+          but nothing is sent until the visitor presses send. They first
+          replace each ___ with their date, time and number of people.
+          Web addresses can't contain spaces, so %20 stands for a space
+          (and %3A is a colon).
+          target="_blank" opens it in a new tab.
+        -->
+        <a
+          class="reserve-link"
+          href="https://wa.me/201104629599?text=Hi%20Caf%C3%A9%20Nour%2C%20I%27d%20like%20to%20reserve%20a%20private%20screening%20room.%20Date%3A%20___%20Time%3A%20___%20Number%20of%20people%3A%20___"
+          target="_blank"
+          rel="noopener">Reserve a room</a>
+      </li>
+      <li>
+        <img src="images/icons/icon-shisha.svg" alt="Shisha icon">
+        <h3>Shisha Lounge</h3>
+        <p>Unique flavors in a relaxed lounge.</p>
+      </li>
+    </ul>
 
     <!--
       MENU
