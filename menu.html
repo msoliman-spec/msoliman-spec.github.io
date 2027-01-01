@@ -51,6 +51,38 @@
    <tr><td>Iced mocha</td><td>80 EGP</td><td>95 EGP</td></tr>
 </table>
 </section>
+<section>
+  <h2>Book a table</h2>
+  <form method="get">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required>
+<label for="phone">Phone</label>
+<input id="phone" name="phone" type="tel" required>
+<label for="date">Date</label>
+<input id="date" name="date" type="date" required>
+<label for="guests">Guests</label>
+<input id="guests" name="guests" type="number" min="1" max="12" required>
+<label for="corner">Corner</label>
+<select id="corner" name="corner">
+  <option value="library">Library</option>
+  <option value="garden">Garden</option>
+  <option value="study">Study</option>
+  <option value="games">Games</option>
+   <option value="movies">Movies</option>
+  <option value="shisha">Shisha</option>
+</select>
+<label for="time">Time</label>
+<input id="time" name="time" type="time" required>
+<fieldset>
+  <legend>Seating</legend>
+  <label><input type="radio" name="seating" value="indoor" required> Indoor</label>
+  <label><input type="radio" name="seating" value="outdoor"> Outdoor</label>
+</fieldset>   
+<label for="notes">Notes</label>
+<textarea id="notes" name="notes" rows="3"></textarea>
+<button type="submit">Book</button>
+  </form>
+</section>
 </main>
 <footer>
   <p>Opening hours</p>
