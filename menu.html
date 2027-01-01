@@ -1,95 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Menu | Café Nour</title>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-  <img src="images/cafe-nour-logo-web.svg" alt="Café Nour" width="200">
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="menu.html">Menu</a>
-  </nav>
-</header>
-<main>
-  <h1>Our menu</h1>
-  <section>
-  <h2>Hot drinks</h2>
-  <ul>
-    <li>Turkish coffee: 45 EGP</li>
-    <li>Fresh mint tea: 35 EGP</li>
-    <li>Chai: 25 EGP</li>
-    <li>French coffee: 55 EGP</li>
-  </ul>
-</section>
-<section>
-  <h2>Desserts</h2>
-  <ul>
-    <li>Basbousa: 55 EGP</li>
-    <li>Cheese feteer: 90 EGP</li>
-    <li>Kunafa: 45 EGP</li>
-    <li>Om Ali: 75 EGP</li>
-  </ul>
-</section>
-<section>
-  <h2>Food</h2>
-  <ul>
-    <li>Turkey sandwich: 55 EGP</li>
-    <li>Cheese Sandwich: 45 EGP</li>
-    <li>French Fries: 50 EGP</li>
-    <li>Cheese sticks: 55 EGP</li>
-</ul>
-</section>
-<section>
-  <h2>Cold drinks</h2>
-  <table>
-    <tr><th>Drink</th><th>Small</th><th>Large</th></tr>
-    <tr><td>Iced cappuccino</td><td>75 EGP</td><td>90 EGP</td></tr>
-    <tr><td>Iced latte</td><td>85 EGP</td><td>100 EGP</td></tr>
-   <tr><td>Iced mocha</td><td>80 EGP</td><td>95 EGP</td></tr>
-</table>
-</section>
-<section>
-  <h2>Book a table</h2>
-  <form method="get">
-    <label for="name">Name</label>
-    <input id="name" name="name" type="text" required>
-<label for="phone">Phone</label>
-<input id="phone" name="phone" type="tel" required>
-<label for="date">Date</label>
-<input id="date" name="date" type="date" required>
-<label for="guests">Guests</label>
-<input id="guests" name="guests" type="number" min="1" max="12" required>
-<label for="corner">Corner</label>
-<select id="corner" name="corner">
-  <option value="library">Library</option>
-  <option value="garden">Garden</option>
-  <option value="study">Study</option>
-  <option value="games">Games</option>
-   <option value="movies">Movies</option>
-  <option value="shisha">Shisha</option>
-</select>
-<label for="time">Time</label>
-<input id="time" name="time" type="time" required>
-<fieldset>
-  <legend>Seating</legend>
-  <label><input type="radio" name="seating" value="indoor" required> Indoor</label>
-  <label><input type="radio" name="seating" value="outdoor"> Outdoor</label>
-</fieldset>   
-<label for="notes">Notes</label>
-<textarea id="notes" name="notes" rows="3"></textarea>
-<button type="submit">Book</button>
-  </form>
-</section>
-</main>
-<footer>
-  <p>Opening hours</p>
-<ul>
-  <li>Saturday to Thursday: 8:00 AM - 11:00 PM</li>
-  <li>Friday: 1:00 PM - 12:00 AM (midnight)</li>
-</ul>
-</footer>
-</body>
+      <img src="images/cafe-nour-logo-web.svg" alt="Café Nour" width="200" />
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Our menu</h1>
+      <section>
+        <h2>Hot drinks</h2>
+        <ul>
+          <li>Turkish coffee: 45 EGP</li>
+          <li>Fresh mint tea: 35 EGP</li>
+          <li>Chai: 25 EGP</li>
+          <li>French coffee: 55 EGP</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Desserts</h2>
+        <ul>
+          <li>Basbousa: 55 EGP</li>
+          <li>Cheese feteer: 90 EGP</li>
+          <li>Kunafa: 45 EGP</li>
+          <li>Om Ali: 75 EGP</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Food</h2>
+        <ul>
+          <li>Turkey sandwich: 55 EGP</li>
+          <li>Cheese Sandwich: 45 EGP</li>
+          <li>French Fries: 50 EGP</li>
+          <li>Cheese sticks: 55 EGP</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Cold drinks</h2>
+        <table>
+          <tr>
+            <th>Drink</th>
+            <th>Small</th>
+            <th>Large</th>
+          </tr>
+          <tr>
+            <td>Iced cappuccino</td>
+            <td>75 EGP</td>
+            <td>90 EGP</td>
+          </tr>
+          <tr>
+            <td>Iced latte</td>
+            <td>85 EGP</td>
+            <td>100 EGP</td>
+          </tr>
+          <tr>
+            <td>Iced mocha</td>
+            <td>80 EGP</td>
+            <td>95 EGP</td>
+          </tr>
+        </table>
+      </section>
+      <section>
+        <h2>Book a table</h2>
+        <form method="get">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required />
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" required />
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required />
+          <label for="guests">Guests</label>
+          <input
+            id="guests"
+            name="guests"
+            type="number"
+            min="1"
+            max="12"
+            required
+          />
+          <label for="corner">Corner</label>
+          <select id="corner" name="corner">
+            <option value="library">Library</option>
+            <option value="garden">Garden</option>
+            <option value="study">Study</option>
+            <option value="games">Games</option>
+            <option value="movies">Movies</option>
+            <option value="shisha">Shisha</option>
+          </select>
+          <label for="time">Time</label>
+          <input id="time" name="time" type="time" required />
+          <fieldset>
+            <legend>Seating</legend>
+            <label
+              ><input type="radio" name="seating" value="indoor" required />
+              Indoor</label
+            >
+            <label
+              ><input type="radio" name="seating" value="outdoor" />
+              Outdoor</label
+            >
+          </fieldset>
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+          <button type="submit">Book</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>Opening hours</p>
+      <ul>
+        <li>Saturday to Thursday: 8:00 AM - 11:00 PM</li>
+        <li>Friday: 1:00 PM - 12:00 AM (midnight)</li>
+      </ul>
+    </footer>
+  </body>
 </html>
